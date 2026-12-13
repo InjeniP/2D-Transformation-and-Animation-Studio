@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Transformation Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">GROUP 02 · COMPUTER GRAPHICS</p>
+      <h1>2D Transformation Studio</h1>
+      <p class="subtitle">Draw a shape, transform it, and watch it move.</p>
+    </div>
+    <button id="resetBtn" class="button button-light">Reset all</button>
+  </header>
+
+  <main class="app">
+    <section class="workspace panel">
+      <div class="workspace-heading">
+        <div>
+          <h2>Drawing canvas</h2>
+          <p>Select a shape and experiment with the controls.</p>
+        </div>
+        <span class="status" id="status">Ready</span>
+      </div>
+      <canvas id="canvas" width="800" height="520">
+        Your browser does not support the HTML canvas element.
+      </canvas>
+      <div class="canvas-legend">
+        <span><i class="dot original"></i> Original position</span>
+        <span><i class="dot transformed"></i> Transformed shape</span>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <section class="panel control-card">
+        <h2>1. Choose a shape</h2>
+        <label for="shapeSelect">Shape</label>
+        <select id="shapeSelect">
+          <option value="triangle">Triangle</option>
+          <option value="rectangle">Rectangle</option>
+          <option value="pentagon">Pentagon</option>
+          <option value="circle">Circle</option>
+        </select>
+      </section>
+
+      <section class="panel control-card">
+        <h2>2. Transform the shape</h2>
+        <div class="control-group">
+          <label for="moveX">Move horizontally: <output id="moveXValue">0</output> px</label>
+          <input id="moveX" type="range" min="-250" max="250" value="0">
+          <label for="moveY">Move vertically: <output id="moveYValue">0</output> px</label>
+          <input id="moveY" type="range" min="-180" max="180" value="0">
+        </div>
+        <div class="control-group">
+          <label for="rotate">Rotate: <output id="rotateValue">0</output>°</label>
+          <input id="rotate" type="range" min="-180" max="180" value="0">
+        </div>
+        <div class="control-group">
+          <label for="scale">Scale: <output id="scaleValue">1.0</output>x</label>
+          <input id="scale" type="range" min="0.3" max="2.5" step="0.1" value="1">
+        </div>
+        <div class="button-row">
+          <button id="flipXBtn" class="button">Flip horizontal</button>
+          <button id="flipYBtn" class="button">Flip vertical</button>
+        </div>
+      </section>
+
+      <section class="panel control-card">
+        <h2>3. Animation</h2>
+        <p class="help">Spin the shape around its own centre.</p>
+        <div class="button-row">
+          <button id="animateBtn" class="button button-primary">Start spin</button>
+          <button id="stopBtn" class="button" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="panel control-card matrix-card">
+        <h2>Transformation matrix</h2>
+        <p class="help">Combined 3 × 3 homogeneous transformation matrix.</p>
+        <pre id="matrixOutput" aria-live="polite"></pre>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Learning project · HTML + CSS + JavaScript · 2D homogeneous transformations</footer>
+  <script src="script.js"></script>
+</body>
+</html>
